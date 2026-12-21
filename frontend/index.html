@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay - Beranda</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">FlipPlay</a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="creator.html" data-show="creator" class="hidden">Creator Studio</a>
+      <a href="login.html" data-show="guest" class="hidden">Login</a>
+      <a href="register.html" data-show="guest" class="hidden">Register</a>
+      <span id="user-info" data-show="auth" class="hidden user-info"></span>
+      <button id="logout-btn" data-show="auth" class="hidden btn small" type="button">Logout</button>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>Konten FlipPlay</h1>
+    <div id="status-message" class="message hidden"></div>
+    <section id="media-list" class="grid"></section>
+    <div id="pagination" class="pagination"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

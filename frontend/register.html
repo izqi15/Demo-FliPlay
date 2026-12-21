@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay - Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">FlipPlay</a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="creator.html" data-show="creator" class="hidden">Creator Studio</a>
+      <a href="login.html" data-show="guest" class="hidden">Login</a>
+      <a href="register.html" data-show="guest" class="hidden">Register</a>
+      <span id="user-info" data-show="auth" class="hidden user-info"></span>
+      <button id="logout-btn" data-show="auth" class="hidden btn small" type="button">Logout</button>
+    </nav>
+  </header>
+  <main class="container narrow">
+    <h1>Daftar Akun</h1>
+    <div id="form-message" class="message hidden"></div>
+    <form id="register-form" class="form" novalidate>
+      <label>Nama
+        <input type="text" name="name" autocomplete="name">
+        <small class="field-error" id="error-name"></small>
+      </label>
+      <label>Email
+        <input type="email" name="email" autocomplete="email">
+        <small class="field-error" id="error-email"></small>
+      </label>
+      <label>Password (min. 8 karakter)
+        <input type="password" name="password" autocomplete="new-password">
+        <small class="field-error" id="error-password"></small>
+      </label>
+      <label>Konfirmasi Password
+        <input type="password" name="password_confirmation" autocomplete="new-password">
+        <small class="field-error" id="error-password_confirmation"></small>
+      </label>
+      <button type="submit" class="btn">Daftar</button>
+    </form>
+    <p>Sudah punya akun? <a href="login.html">Login</a></p>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

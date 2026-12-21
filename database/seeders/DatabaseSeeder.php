@@ -27,5 +27,11 @@ class DatabaseSeeder extends Seeder
 
         // Koleksi awal: user pertama punya Inception (id 1) dan Stranger Things (id 2)
         $users[0]->media()->attach([1, 2]);
+
+        // Akun demo: creator@flipplay.test (creator) dan user@flipplay.test (user)
+        $this->call([
+            CreatorSeeder::class,
+            DemoUserSeeder::class,
+        ]);
     }
 }
