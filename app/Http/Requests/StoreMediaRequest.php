@@ -16,6 +16,7 @@ class StoreMediaRequest extends FormRequest
     {
         // POST: field wajib. PATCH: hanya divalidasi kalau dikirim.
         $req = $this->isMethod('PATCH') ? 'sometimes' : 'required';
+        
 
         return [
             'title' => [
@@ -26,6 +27,7 @@ class StoreMediaRequest extends FormRequest
             'genre' => [$req, 'string', 'max:100'],
             'release_year' => ['nullable', 'integer', 'min:1888', 'max:2100'],
             'description' => ['nullable', 'string'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -37,6 +39,10 @@ class StoreMediaRequest extends FormRequest
             'type.required' => 'Jenis media wajib diisi',
             'type.in' => 'Jenis media harus movie atau series',
             'genre.required' => 'Genre wajib diisi',
+
+            'thumbnail.image' => 'Thumbnail harus berupa gambar',
+            'thumbnail.mimes' => 'Thumbnail harus jpg, jpeg, png, atau webp',
+            'thumbnail.max' => 'Ukuran thumbnail maksimal 2 MB',
         ];
     }
 }

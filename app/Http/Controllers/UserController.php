@@ -10,6 +10,11 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    // GET /api/users
+public function index()
+{
+    return UserResource::collection(User::with('media')->get());
+}
     // GET /api/users/{user}
     public function show(User $user)
     {
@@ -25,6 +30,10 @@ class UserController extends Controller
     // POST /api/users/{user}/collection  body: {"media_id": 3}
     public function addToCollection(Request $request, User $user)
     {
+        if (auth('api')->id() !== $user->id) {
+    return response()->json(['message' => 'Forbidden'], 403);
+}
+
         $request->validate([
             'media_id' => 'required|integer|exists:media,id',
         ]);
@@ -41,6 +50,9 @@ class UserController extends Controller
     // DELETE /api/users/{user}/collection/{media}
     public function removeFromCollection(User $user, Media $media)
     {
+        if (auth('api')->id() !== $user->id) {
+    return response()->json(['message' => 'Forbidden'], 403);
+}
         if (! $user->media()->where('media.id', $media->id)->exists()) {
             return response()->json(['message' => 'Media tidak ada di koleksi'], 404);
         }

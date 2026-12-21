@@ -8,7 +8,7 @@ class Media extends Model
 {
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'genre', 'release_year', 'description'];
+    protected $fillable = ['title', 'type', 'genre', 'release_year', 'description', 'thumbnail'];
 
     public function users()
     {
