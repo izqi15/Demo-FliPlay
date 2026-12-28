@@ -4,13 +4,14 @@
  * (https://xxxx.up.railway.app/api). Kode lain tidak perlu disentuh.
  */
 const CONFIG = {
-  API_BASE_URL: 'http://localhost:8000/api',
+  API_BASE_URL: '/api',
 
   // Sesuai routes/api.php backend FlipPlay.
   ENDPOINTS: {
     register: '/auth/register',
     login: '/auth/login',
     me: '/auth/me',
+    collection: (userId) => `/users/${userId}/collection`,
     logout: '/auth/logout',
     media: '/media',                 // publik: katalog (GET)
     creatorMedia: '/creator/media',  // Creator Studio: CRUD (role: creator)

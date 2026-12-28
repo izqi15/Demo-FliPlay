@@ -41,3 +41,8 @@ select { padding:9px 10px; border:1px solid var(--line); border-radius:8px; font
 
 .file-link { margin:0 0 8px; font-size:.85rem; }
 .file-link a { color:var(--primary); }
+
+nav a[aria-current="page"] { color:var(--primary); font-weight:700; }
+.card .collection-btn { margin:auto 14px 14px; }
+.collection-btn[aria-pressed="true"] { background:#e0e7ff; color:#3730a3; }
+.collection-btn:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }

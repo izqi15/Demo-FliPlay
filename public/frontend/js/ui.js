@@ -65,7 +65,7 @@ function renderMediaCard(item, { withActions = false } = {}) {
        </div>`
     : '';
   return `
-    <article class="card">
+    <article class="card" data-media-id="${id}">
       ${cover}
       <div class="card-body">
         <h3>${escapeHtml(item[F.title])}</h3>
