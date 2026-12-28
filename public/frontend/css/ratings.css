@@ -1,0 +1,15 @@
+.card .rating-row {
+  position:relative; z-index:3; margin:0 10px 12px;
+  padding-top:8px; border-top:1px solid var(--line);
+  text-align:center; color:var(--muted);
+}
+.rating-row .stars { display:flex; justify-content:center }
+.rating-row button { cursor:pointer; padding:0; background:transparent; border:0; font:inherit; color:inherit }
+.rating-row .star { font-size:24px; width:20%; max-width:36px; min-height:38px; line-height:1 }
+.rating-row .filled { color:#e89a17 }
+.rating-row .star:hover,.rating-row .star:focus-visible { color:var(--primary); transform:scale(1.15) }
+.rating-row .remove-score { margin:6px auto; display:block; color:var(--primary); font-size:14px; text-decoration:underline }
+.rating-row button:disabled { cursor:wait; opacity:.6 }
+.rating-row small { display:block; font-size:13px }
+#rating-page .grid { margin-top:20px }
+#rating-page .empty { grid-column:1/-1 }

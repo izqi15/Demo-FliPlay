@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FlipPlay - Koleksi Saya</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/poster.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">FlipPlay</a>
     <nav>
       <a href="index.html">Beranda</a>
+      <a href="ratings.html" data-show="auth" class="hidden">Rating Saya</a>
       <a href="collection.html" aria-current="page" data-show="auth" class="hidden">Koleksi Saya</a>
       <a href="creator.html" data-show="creator" class="hidden">Creator Studio</a>
       <a href="login.html" data-show="guest" class="hidden">Login</a>
@@ -20,7 +22,7 @@
     </nav>
   </header>
   <main class="container" id="collection-page">
-    <h1>Koleksi Saya</h1>
+    <h1>Koleksi Saya</h1><p>Film dan serial yang kamu simpan. <a href="index.html">Jelajahi katalog →</a></p>
     <div id="collection-message" class="message hidden" role="status"></div>
     <section id="media-list" class="grid"></section>
   </main>

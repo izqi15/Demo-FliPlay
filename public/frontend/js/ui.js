@@ -66,15 +66,57 @@ function renderMediaCard(item, { withActions = false } = {}) {
     : '';
   return `
     <article class="card" data-media-id="${id}">
-      ${cover}
+      <div class="art">${cover}</div>
       <div class="card-body">
         <h3>${escapeHtml(item[F.title])}</h3>
         <p class="meta">${escapeHtml([item[F.type], item[F.genre], item[F.year]].filter(Boolean).join(' · '))}</p>
         <p>${escapeHtml(item[F.description] || '')}</p>
         ${actions}
       </div>
+      <button type="button" class="poster-open" aria-label="Lihat poster ${escapeHtml(item[F.title])}"></button>
     </article>`;
 }
+
+function openPoster(card) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'poster-dialog';
+  dialog.setAttribute('aria-labelledby', 'poster-title');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'poster-close';
+  close.setAttribute('aria-label', 'Tutup poster');
+  close.textContent = '×';
+  close.addEventListener('click', () => dialog.close());
+  dialog.append(close);
+
+  const image = card.querySelector('img');
+  if (image) {
+    const poster = image.cloneNode(false);
+    poster.loading = 'eager';
+    poster.alt = '';
+    poster.addEventListener('error', () => poster.remove());
+    dialog.append(poster);
+  }
+  const title = document.createElement('h2');
+  title.id = 'poster-title';
+  title.textContent = card.querySelector('h3').textContent;
+  dialog.append(title, card.querySelector('.meta').cloneNode(true));
+  document.body.append(dialog);
+  dialog.addEventListener('close', () => dialog.remove(), { once: true });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  dialog.showModal();
+}
+
+// Satu listener tetap bekerja saat hasil pencarian atau halaman berganti.
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('.poster-open');
+  if (trigger) openPoster(trigger.closest('.card'));
+});
 
 function renderPagination(container, meta, goToPage) {
   container.innerHTML = '';
@@ -98,3 +140,9 @@ function renderPagination(container, meta, goToPage) {
     container.appendChild(next);
   }
 }
+
+// Gunakan ilustrasi lokal jika berkas thumbnail tidak tersedia.
+document.addEventListener('error', event => {
+  const image = event.target;
+  if (image.matches?.('.art img')) image.parentElement.textContent = 'Sampul tidak tersedia';
+}, true);

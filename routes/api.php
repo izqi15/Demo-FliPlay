@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\RatingController;
 use Illuminate\Support\Facades\Route;
 
 // ===== PUBLIC =====
@@ -18,6 +19,11 @@ Route::apiResource('media', MediaController::class)
 
 // ===== PROTECTED: wajib token =====
 Route::middleware('auth:api')->group(function () {
+    Route::get('ratings', [RatingController::class, 'index']);
+    Route::post('ratings', [RatingController::class, 'store']);
+    Route::patch('ratings/{id}', [RatingController::class, 'update'])->whereNumber('id');
+    Route::delete('ratings/{id}', [RatingController::class, 'destroy'])->whereNumber('id');
+
 
     Route::prefix('auth')->group(function () {
         Route::get('me', [AuthController::class, 'me']);

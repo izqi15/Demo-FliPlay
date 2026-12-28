@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FlipPlay - Creator Studio</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/poster.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">FlipPlay</a>
     <nav>
       <a href="index.html">Beranda</a>
+      <a href="ratings.html" data-show="auth" class="hidden">Rating Saya</a>
       <a href="collection.html" data-show="auth" class="hidden">Koleksi Saya</a>
-      <a href="creator.html" data-show="creator" class="hidden">Creator Studio</a>
+      <a aria-current="page" href="creator.html" data-show="creator" class="hidden">Creator Studio</a>
       <a href="login.html" data-show="guest" class="hidden">Login</a>
       <a href="register.html" data-show="guest" class="hidden">Register</a>
       <span id="user-info" data-show="auth" class="hidden user-info"></span>

@@ -1,0 +1,23 @@
+/* Tombol transparan menutupi kartu, kecuali kontrol yang sudah ada. */
+.card { position:relative; isolation:isolate }
+.card .poster-open {
+  position:absolute; inset:0; z-index:1; width:100%; height:100%;
+  background:transparent; border:0; padding:0; cursor:pointer; border-radius:inherit;
+}
+.card .poster-open:focus-visible { outline:3px solid var(--primary); outline-offset:-4px }
+.card .collection-btn, .card .card-actions button, .card .file-link a { position:relative; z-index:2 }
+.card:has(.poster-open:hover) { box-shadow:0 0 0 2px var(--primary) }
+.poster-dialog {
+  position:fixed; padding:0; width:min(90vw,480px); max-height:90dvh;
+  background:var(--card,#191921); color:var(--text,#fff); border:1px solid var(--line);
+  border-radius:20px; box-shadow:0 24px 80px #0008; overflow:auto;
+}
+.poster-dialog::backdrop { background:#090913cc; backdrop-filter:blur(6px) }
+.poster-dialog img { display:block; background:#0b0b11; width:100%; max-height:65vh; object-fit:contain }
+.poster-dialog h2 { margin:24px 52px 8px 22px; font-size:1.45rem; overflow-wrap:anywhere }
+.poster-dialog p { margin:0 22px 24px; color:var(--muted); text-transform:capitalize; overflow-wrap:anywhere }
+.poster-close {
+  position:absolute; top:10px; right:10px; width:38px; height:38px; cursor:pointer;
+  background:#101015e6; color:white; border:1px solid #ffffff50; border-radius:50%; font-size:24px;
+}
+body:has(.poster-dialog[open]) { overflow:hidden }

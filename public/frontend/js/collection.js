@@ -1,5 +1,5 @@
 // Beranda dan Koleksi Saya memakai kartu yang sama. Creator Studio tetap terpisah.
-async function showCollection(list, ownPage) {
+async function showCollection(list, ownPage, isActive = () => true) {
   const message = document.getElementById('collection-message');
   const session = getToken();
   if (!session) return handleExpiredSession();
@@ -15,10 +15,10 @@ async function showCollection(list, ownPage) {
   setMessage(message, 'Memuat koleksi...', 'info');
   try {
     const { user } = await apiFetch(CONFIG.ENDPOINTS.me);
-    if (!current()) return;
+    if (!isActive() || !current()) return;
     const endpoint = CONFIG.ENDPOINTS.collection(user.id);
     const result = await apiFetch(endpoint);
-    if (!current()) return;
+    if (!isActive() || !current()) return;
     const items = Array.isArray(result) ? result : result.data;
     const saved = new Set(items.map(item => String(item[CONFIG.FIELDS.id])));
     if (ownPage) {
@@ -55,13 +55,13 @@ async function showCollection(list, ownPage) {
         } catch (error) {
           // Koleksi bisa sudah berubah di tab lain.
           if (!(remove && error.status === 404 && error.body?.message === 'Media tidak ada di koleksi') && !(!remove && error.status === 409)) {
-            if (button.isConnected) setMessage(message, friendlyError(error));
+            if (isActive() && button.isConnected) setMessage(message, friendlyError(error));
             return;
           }
         } finally {
           setBusy(button, false);
         }
-        if (!current()) return;
+        if (!isActive() || !current()) return;
         if (!button.isConnected) return;
         if (remove) saved.delete(id);
         else saved.add(id);
@@ -75,7 +75,7 @@ async function showCollection(list, ownPage) {
       card.appendChild(button);
     }
   } catch (error) {
-    setMessage(message, 'Gagal memuat koleksi. ' + friendlyError(error));
+    if (isActive()) setMessage(message, 'Gagal memuat koleksi. ' + friendlyError(error));
   }
 }
 

@@ -2,16 +2,19 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/ratings.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FlipPlay - Beranda</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/poster.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">FlipPlay</a>
     <nav>
-      <a href="index.html">Beranda</a>
+      <a aria-current="page" href="index.html">Beranda</a>
       <a href="collection.html" data-show="auth" class="hidden">Koleksi Saya</a>
+      <a href="ratings.html" data-show="auth" class="hidden">Rating Saya</a>
       <a href="creator.html" data-show="creator" class="hidden">Creator Studio</a>
       <a href="login.html" data-show="guest" class="hidden">Login</a>
       <a href="register.html" data-show="guest" class="hidden">Register</a>
@@ -20,7 +23,17 @@
     </nav>
   </header>
   <main class="container">
-    <h1>Konten FlipPlay</h1>
+    <section class="hero">
+      <h1>Mau nonton<br>apa hari ini<span>?</span></h1>
+      <form id="search-form" role="search">
+        <input type="search" id="search" aria-label="Cari judul film atau serial" placeholder="Cari judul film atau serial…">
+        <button type="submit" class="btn">Cari</button>
+      </form>
+    </section>
+    <div class="catalog-bar">
+      <h2 id="catalog-title" aria-live="polite">Film dan serial</h2>
+      <button class="btn small secondary" id="clear-search" hidden>Semua judul</button>
+    </div>
     <div id="status-message" class="message hidden"></div>
     <div id="collection-message" class="message hidden" role="status"></div>
     <section id="media-list" class="grid"></section>
@@ -30,6 +43,7 @@
   <script src="js/ui.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/ratings.js"></script>
   <script src="js/collection.js"></script>
   <script src="js/home.js"></script>
 </body>
